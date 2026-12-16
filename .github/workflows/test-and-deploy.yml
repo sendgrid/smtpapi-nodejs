@@ -5,9 +5,6 @@ on:
     tags: [ '*' ]
   pull_request:
     branches: [ main ]
-  schedule:
-    # Run automatically at 8AM PST Monday-Friday
-    - cron: '0 15 * * 1-5'
   workflow_dispatch:
 
 env:
@@ -32,6 +29,8 @@ jobs:
 
       - name: Artifactory OIDC Auth
         uses: twilio/sdk-actions/artifactory-oidc@0375437914d535a5fb178bdbfdb5d51bdde2616e # v1
+        with:
+          provider-name: github-actions-sendgrid
 
       - name: Set up Node
         uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6
@@ -63,6 +62,8 @@ jobs:
 
       - name: Artifactory OIDC Auth
         uses: twilio/sdk-actions/artifactory-oidc@0375437914d535a5fb178bdbfdb5d51bdde2616e # v1
+        with:
+          provider-name: github-actions-sendgrid
 
       # Node 24+ required for npm OIDC trusted publisher support (npm >= 11.5.1)
       - name: Set up Node
